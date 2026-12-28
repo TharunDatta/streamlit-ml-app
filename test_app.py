@@ -12,7 +12,7 @@ ROOT=Path(__file__).resolve().parent
 FEATURES=["pclass","sex","age","fare"]
 OPTIONS=[
     ("Enhanced gradient boosting","enhanced_model.joblib","enhanced_model_metadata.json"),
-    ("Required depth-4 decision tree","model.joblib","model_metadata.json")
+    ("Baseline depth-4 decision tree","model.joblib","model_metadata.json")
 ]
 
 class TestExplorer(unittest.TestCase):

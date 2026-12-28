@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent
 FEATURES = ["pclass", "sex", "age", "fare"]
 MODEL_OPTIONS = {
     "Enhanced gradient boosting": ("enhanced_model.joblib", "enhanced_model_metadata.json"),
-    "Required depth-4 decision tree": ("model.joblib", "model_metadata.json"),
+    "Baseline depth-4 decision tree": ("model.joblib", "model_metadata.json"),
 }
 st.set_page_config(page_title="Titanic Survival Explorer", page_icon="🚢", layout="wide", initial_sidebar_state="collapsed")
 # Hide Streamlit's development-only deployment control, including on hosted apps.
@@ -42,12 +42,12 @@ def load_model(root_path, model_filename, metadata_filename):
 left, right = st.columns([1.1, 1], gap="medium")
 with left, st.container(border=True, key="passenger_panel"):
     st.html('<div class="panel-heading">Passenger profile</div><p class="panel-subtitle">Set the historical details for a hypothetical passenger.</p>')
-    selection = st.selectbox("Prediction model", list(MODEL_OPTIONS), help="Compare gradient boosting with the guide-required decision tree.")
+    selection = st.selectbox("Prediction model", list(MODEL_OPTIONS), help="Compare gradient boosting with the baseline decision tree.")
     model_filename, metadata_filename = MODEL_OPTIONS[selection]
     try:
         model, meta = load_model(str(ROOT), model_filename, metadata_filename)
     except (FileNotFoundError, ValueError, OSError, KeyError):
-        st.error("The trained model is missing or incompatible. Copy the selected model and its matching metadata from Project 04's outputs folder, then reload.")
+        st.error("The trained model is missing or incompatible. Copy the selected model and its matching metadata from the Titanic Survival Classifier repository's outputs folder, then reload.")
         st.stop()
     except Exception:
         st.error("The model could not be loaded. Verify the package versions in requirements.txt.")
@@ -107,7 +107,7 @@ with st.expander("Model performance and limitations"):
     else:
         c,d=st.columns(2,gap="small")
         c.metric("Mean cross-validation accuracy",f"{meta['mean_cv_accuracy']:.1%}",border=True)
-        d.metric("Original tree accuracy",f"{meta['guide_tree_test_accuracy']:.1%}",border=True)
+        d.metric("Original tree accuracy",f"{meta['original_tree_test_accuracy']:.1%}",border=True)
         st.write(f"Histogram gradient boosting selected from {meta['configurations_evaluated']} configurations via repeated cross-validation on {meta['training_rows']} records. The 90% held-out accuracy target was not met.")
     matrix=pd.DataFrame(meta["confusion_matrix"],index=["Actual non-survivor","Actual survivor"],columns=["Predicted non-survivor","Predicted survivor"])
     st.dataframe(matrix,width="stretch")
