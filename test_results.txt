@@ -1,0 +1,14 @@
+test_app_both_models_match_direct_prediction (test_app.TestExplorer.test_app_both_models_match_direct_prediction) ... 2026-12-28 10:22:41.697 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_both_model_schemas_and_probabilities (test_app.TestExplorer.test_both_model_schemas_and_probabilities) ... ok
+test_changed_profile_requires_new_prediction (test_app.TestExplorer.test_changed_profile_requires_new_prediction) ... 2026-12-28 10:22:42.340 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_missing_model_error (test_app.TestExplorer.test_missing_model_error) ... 2026-12-28 10:22:42.418 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_model_changes_with_inputs (test_app.TestExplorer.test_model_changes_with_inputs) ... 2026-12-28 10:22:42.469 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.874s
+
+OK
