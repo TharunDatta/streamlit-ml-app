@@ -26,7 +26,7 @@ st.html("""
 """)
 
 @st.cache_resource
-def load_model(root_path, model_filename, metadata_filename):
+def load_model(root_path, model_filename, metadata_filename, metadata_version):
     root = Path(root_path)
     model_path, metadata_path = root / model_filename, root / metadata_filename
     meta = json.loads(metadata_path.read_text(encoding="utf-8"))
@@ -45,7 +45,8 @@ with left, st.container(border=True, key="passenger_panel"):
     selection = st.selectbox("Prediction model", list(MODEL_OPTIONS), help="Compare gradient boosting with the baseline decision tree.")
     model_filename, metadata_filename = MODEL_OPTIONS[selection]
     try:
-        model, meta = load_model(str(ROOT), model_filename, metadata_filename)
+        metadata_version = hashlib.sha256((ROOT / metadata_filename).read_bytes()).hexdigest()
+        model, meta = load_model(str(ROOT), model_filename, metadata_filename, metadata_version)
     except (FileNotFoundError, ValueError, OSError, KeyError):
         st.error("The trained model is missing or incompatible. Copy the selected model and its matching metadata from the Titanic Survival Classifier repository's outputs folder, then reload.")
         st.stop()
@@ -108,7 +109,7 @@ with st.expander("Model performance and limitations"):
         c,d=st.columns(2,gap="small")
         c.metric("Mean cross-validation accuracy",f"{meta['mean_cv_accuracy']:.1%}",border=True)
         d.metric("Original tree accuracy",f"{meta['original_tree_test_accuracy']:.1%}",border=True)
-        st.write(f"Histogram gradient boosting selected from {meta['configurations_evaluated']} configurations via repeated cross-validation on {meta['training_rows']} records. The 90% held-out accuracy target was not met.")
+        st.write(f"Histogram gradient boosting selected from {meta['configurations_evaluated']} configurations via repeated cross-validation on {meta['training_rows']} records.")
     matrix=pd.DataFrame(meta["confusion_matrix"],index=["Actual non-survivor","Actual survivor"],columns=["Predicted non-survivor","Predicted survivor"])
     st.dataframe(matrix,width="stretch")
     st.caption("Historical learning exercise. The dataset is incomplete, associations are not causal, and predictions should not be interpreted as advice.")
